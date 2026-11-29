@@ -1,0 +1,27 @@
+name: Belajar CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    run-on: ubuntu-latest
+    steps:
+
+     -  name: Checkout code
+        uses: actions/checkout@v4
+
+     -  name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.0.0
+
+     -  name: Install depedencies bun
+        run: bun install
+
+     -  name: Jalankan testing menggunakan bun
+        run: bun test
+
+     -  name: build project
+        run: bun run build
